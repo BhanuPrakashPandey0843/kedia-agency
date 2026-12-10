@@ -1,0 +1,57 @@
+import { Fragment } from "react";
+import type { Block, BoxData, HeadingPart } from "@/src/data/boxes";
+
+function renderHeading(parts: HeadingPart[]) {
+  return parts.map((part, i) =>
+    typeof part === "string" ? (
+      <Fragment key={i}>{part}</Fragment>
+    ) : (
+      <em key={i}>{part.em}</em>
+    ),
+  );
+}
+
+function renderBlock(block: Block, i: number) {
+  switch (block.type) {
+    case "p":
+      return <p key={i}>{block.text}</p>;
+    case "list":
+      return (
+        <ul key={i}>
+          {block.items.map((item) => (
+            <li key={item.title}>
+              <b>{item.title}</b> · {item.text}
+            </li>
+          ))}
+        </ul>
+      );
+    case "chips":
+      return (
+        <div className="chips" key={i}>
+          {block.items.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+      );
+    case "link":
+      return (
+        <a key={i} href={block.href}>
+          {block.label}
+        </a>
+      );
+  }
+}
+
+/**
+ * The content panel that sits on the inside wall. It is inert and transparent until the box opens;
+ * the controller switches inert off and focuses the heading when the box opens.
+ */
+export default function BoxContent({ box }: { box: BoxData }) {
+  return (
+    <div className="ct" inert>
+      <small>{box.kicker}</small>
+      <h2 tabIndex={-1}>{renderHeading(box.heading)}</h2>
+      {box.body.map(renderBlock)}
+    </div>
+  );
+}

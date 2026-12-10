@@ -1,0 +1,96 @@
+/*
+ * Ported verbatim from "Debbie’s Boxes · Portfolio.html" (<style> block), same order and same text.
+ * Deviations from the original, each listed here:
+ *   D1 (migration-only, last block): boxes and claw stay hidden until the controller has laid the scene out.
+ *   D2 (approved claw Option C): the right prong keeps its mirror while open, and the open rotations are
+ *       sign-flipped (left prong rotate(16deg), right prong rotate(-16deg) scale(-1,1)).
+ * Tailwind is intentionally NOT imported here (its preflight would change line-height and resets that the
+ * original never had). The Tailwind dependency and config stay installed but unused.
+ */
+@property --W{syntax:'<length>';inherits:true;initial-value:200px}
+@property --H{syntax:'<length>';inherits:true;initial-value:120px}
+@property --D{syntax:'<length>';inherits:true;initial-value:124px}
+@property --r{syntax:'<length>';inherits:true;initial-value:40px}
+:root{--ink:#1b1813;--or:#ee6a2a;--e:cubic-bezier(.55,0,.25,1);--disp:'Clash Display','Bricolage Grotesque',system-ui,sans-serif;--body:'Cabinet Grotesk','Bricolage Grotesque',system-ui,sans-serif;--ser:'Instrument Serif',Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#f3eedf;color:var(--ink);font-family:var(--body)}
+.stage{position:relative;height:100svh;overflow:hidden;perspective:1800px;background:radial-gradient(ellipse at 50% 40%,#faf6ea,#f3eedf 55%,#e9e2cd);padding-top:env(safe-area-inset-top,0px)}
+nav{position:absolute;inset:0 0 auto;height:72px;z-index:700;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px}
+.logo{font:800 38px/1 var(--disp);letter-spacing:-.04em;mix-blend-mode:multiply;width:112px;text-decoration:none;color:#000}
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav button,nav a.lt{font:800 15px var(--body);background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:none;padding:6px 2px}
+nav a.lt{justify-self:end}
+nav button:hover,nav a.lt:hover{color:var(--or)}
+:focus-visible{outline:3px solid #b8440f;outline-offset:3px}
+.meta{position:absolute;top:84px;left:24px;font:600 11px var(--body);letter-spacing:.14em;color:#7a7262;z-index:5}
+.meta b{color:var(--or);font-weight:600}
+.word{position:absolute;left:0;right:0;top:58%;transform:translateY(-50%);text-align:center;font:700 clamp(90px,19vw,330px)/.8 var(--disp);letter-spacing:-.04em;color:rgba(27,24,19,.94);z-index:1;user-select:none}
+.pill{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:650;padding:9px 18px;border-radius:99px;background:rgba(255,255,255,.65);backdrop-filter:blur(8px);font:800 11px var(--body);letter-spacing:.14em;white-space:nowrap}
+/* boxes */
+.pos{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transition:transform var(--d,0ms) var(--e),--W var(--d,0ms) var(--e),--H var(--d,0ms) var(--e),--D var(--d,0ms) var(--e)}
+.lift,.tilt{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.lift{transition:transform .25s}
+.pos:not(.held):hover .lift{transform:translateY(-10px)}
+.tilt{transition:transform var(--d,0ms) var(--e)}
+.o{--face:#ee6a2a;--side:#c24f19}.w{--face:#efede6;--side:#c9c5b8}
+.f{position:absolute;overflow:hidden;backface-visibility:hidden}
+.f::after,.df::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),linear-gradient(135deg,rgba(255,255,255,.35),rgba(0,0,0,.14))}
+.top{width:var(--W);height:var(--D);left:calc(var(--W)/-2);top:calc(var(--D)/-2);background:var(--face);transform:rotateX(90deg) translateZ(calc(var(--H)/2))}
+.lft,.rgt{width:var(--D);height:var(--H);left:calc(var(--D)/-2);top:calc(var(--H)/-2);background:var(--side);display:grid;place-items:center}
+.lft{transform:rotateY(-90deg) translateZ(calc(var(--W)/2))}
+.rgt{transform:rotateY(90deg) translateZ(calc(var(--W)/2))}
+.end span{font:800 calc(var(--H)*.3)/1 var(--disp);letter-spacing:-.04em;color:#000;transform:rotate(-9deg);opacity:.85}
+.back{width:var(--W);height:var(--H);left:calc(var(--W)/-2);top:calc(var(--H)/-2);background:var(--side);transform:translateZ(calc(var(--D)/-2)) rotateY(180deg)}
+.wall{width:var(--W);height:var(--H);left:calc(var(--W)/-2);top:calc(var(--H)/-2);transform:translateZ(calc(var(--D)/-2 + 2px));background:linear-gradient(#d6b88c,#c09a68);color:#2a1d0e;font-size:calc(var(--W)*.034)}
+.ct{position:absolute;inset:0;padding:5%;opacity:0;transition:opacity .4s .35s}
+.open .ct{opacity:1}
+.ct small{font:800 .72em var(--body);letter-spacing:.14em}
+.ct h2{font:700 calc(var(--W)*.075)/1 var(--disp);letter-spacing:-.03em;margin:.35em 0 .4em;outline:0}
+.ct h2 em{font:italic 400 1.15em var(--ser);color:#b8440f;letter-spacing:0}
+.ct p,.ct li{font-weight:600;line-height:1.35;max-width:34em}
+.ct ul{padding:0;list-style:none;display:grid;gap:.45em}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chips span{border:2px solid #2a1d0e;border-radius:99px;padding:.3em .8em;font-weight:800;font-size:.95em}
+.ct a{display:inline-block;margin-top:1em;background:#000;color:#fff;border-radius:99px;padding:.7em 1.3em;font-weight:800;text-decoration:none}
+.door{position:absolute;top:calc(var(--H)/-2);width:calc(var(--W)/2);height:var(--H);transform-style:preserve-3d;transition:transform .45s ease}
+.dl{left:calc(var(--W)/-2);transform-origin:left center;transform:translateZ(calc(var(--D)/2))}
+.dr{left:0;transform-origin:right center;transform:translateZ(calc(var(--D)/2))}
+.open .dl{transform:translateZ(calc(var(--D)/2)) rotateY(-122deg);transition:transform .75s cubic-bezier(.3,1.35,.5,1)}
+.open .dr{transform:translateZ(calc(var(--D)/2)) rotateY(122deg);transition:transform .75s cubic-bezier(.3,1.35,.5,1)}
+.df,.db{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.df{background:var(--face)}
+.db{background:linear-gradient(#d6b88c,#c09a68);transform:rotateY(180deg)}
+.nm{position:absolute;top:10%;width:var(--W);font:800 calc(var(--H)*.28)/.88 var(--body);letter-spacing:-.03em;color:#000;white-space:nowrap}
+.dl .nm{left:calc(var(--W)*.04)}.dr .nm{left:calc(var(--W)*-.46)}
+.df small{position:absolute;left:8%;bottom:9%;width:70%;font:800 calc(var(--H)*.055)/1.25 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#000}
+.tag{position:absolute;right:7%;bottom:7%;font:800 calc(var(--H)*.08) var(--body);border:2px solid #000;border-radius:99px;padding:.15em .6em;font-style:normal}
+.st{position:absolute;right:14%;top:56%;width:calc(var(--H)*.22);height:calc(var(--H)*.2);background:#ffd23f;border:2.5px solid #000;border-radius:55% 45% 50% 50%/50% 55% 45% 50%;transform:rotate(-8deg)}
+.st::before,.st::after{content:"";position:absolute;top:36%;width:11%;height:14%;background:#000;border-radius:50%}
+.st::before{left:28%}.st::after{right:28%}
+.tape{position:absolute;left:0;right:0;top:41%;height:18%;background:rgba(238,225,190,.8);border-block:1px solid rgba(0,0,0,.12)}
+.blobs{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:center;padding:0 6%}
+.blobs u{width:13%;aspect-ratio:1;border:2.5px solid #000;border-radius:50% 40% 55% 45%/45% 55% 40% 50%}
+.hit{position:absolute;left:calc(var(--W)/-2);top:calc(var(--H)/-2);width:var(--W);height:var(--H);transform:translateZ(calc(var(--D)/2 + 3px));background:none;border:0;cursor:pointer;opacity:0}
+.held .hit{display:none}
+/* claw */
+.claw{position:absolute;left:0;top:0;width:0;z-index:600;pointer-events:none;transition:left var(--d,0ms) var(--e),--r var(--d,0ms) var(--e)}
+.rod{position:absolute;left:-5px;top:0;width:10px;height:var(--r);background:repeating-linear-gradient(#444 0 2px,#c9ccd1 2px 4px);box-shadow:inset 2px 0 2px rgba(255,255,255,.4),inset -2px 0 2px rgba(0,0,0,.35)}
+.cable{position:absolute;left:14px;top:0;width:11px;height:calc(var(--r) - 22px);background:repeating-linear-gradient(#ffa6d0 0 3px,#e85b9d 3px 6px);border-radius:0 0 4px 4px}
+.loop{position:absolute;left:8px;top:calc(var(--r) - 26px);overflow:visible}
+.hub{position:absolute;left:-20px;top:var(--r);width:40px;height:50px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#2f3237,#f4f5f7 40%,#a3a7ae 72%,#33363b);box-shadow:0 5px 8px rgba(0,0,0,.25)}
+.hub::before{content:"";position:absolute;left:0;right:0;top:14px;height:10px;background:linear-gradient(90deg,#111,#555 45%,#222)}
+.hub::after{content:"";position:absolute;left:-7px;right:-7px;bottom:-9px;height:11px;border-radius:4px;background:linear-gradient(90deg,#2f3237,#f4f5f7 40%,#a3a7ae 72%,#33363b)}
+.prongs{position:absolute;left:0;top:calc(var(--r) + 56px);transform:translateX(-50%);overflow:visible;transition:width var(--d,0ms) var(--e),height var(--d,0ms) var(--e)}
+.prongs path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.prongs g{transform-box:view-box;transform-origin:50px 2px;transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+.claw.open .pl{transform:rotate(16deg)}.claw.open .pr{transform:rotate(-16deg) scale(-1,1)}
+@media(max-width:700px){nav{padding:0 14px}nav ul{gap:12px}nav button{font-size:13px}nav a.lt{font-size:12px}.logo{font-size:30px;width:80px}.meta{font-size:9px;left:14px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+
+/*
+ * MIGRATION-ONLY (deviation D1, not in the original).
+ * The server-rendered HTML has no JS-computed positions, so until the controller has run its first
+ * layout() (it then sets data-ready on the stage) the box layer and claw stay hidden. Instant
+ * reveal, no transition. Do not add anything else to this file.
+ */
+.stage:not([data-ready]) #boxes,.stage:not([data-ready]) .claw{visibility:hidden}
