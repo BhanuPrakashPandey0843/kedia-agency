@@ -6,7 +6,8 @@ import "./globals.css";
  * same Google Fonts request. The original's claude:search tag is intentionally not carried over.
  */
 export const metadata: Metadata = {
-  title: "Debbie’s Boxes · Portfolio",
+  title: "Archana Kedia · Social Media Manager",
+  description: "Portfolio of Archana Kedia, social media manager in Kolkata: strategy, content and brand management.",
 };
 
 export const viewport: Viewport = {

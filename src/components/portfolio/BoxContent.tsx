@@ -33,11 +33,23 @@ function renderBlock(block: Block, i: number) {
           ))}
         </div>
       );
-    case "link":
+    case "links":
       return (
-        <a key={i} href={block.href}>
-          {block.label}
-        </a>
+        <div className="links" key={i}>
+          {block.items.map((item) => {
+            const external = item.href.startsWith("https://");
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
       );
   }
 }

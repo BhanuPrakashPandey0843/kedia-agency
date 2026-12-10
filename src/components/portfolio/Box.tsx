@@ -27,10 +27,10 @@ export default function Box({ box, index, onSelect }: BoxProps) {
             </div>
           </div>
           <div className="f lft end">
-            <span>debbie</span>
+            <span>archana</span>
           </div>
           <div className="f rgt end">
-            <span>debbie</span>
+            <span>archana</span>
           </div>
           <div className="f back" />
           <div className="f wall">

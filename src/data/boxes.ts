@@ -1,7 +1,5 @@
 /**
- * Data for the seven boxes, ported from the original HTML.
- * Source of truth: `Debbie’s Boxes · Portfolio.html` (arrays `S`, `P`, `bl`, and the nav `data-go` values).
- * Do NOT reword, reorder, or "improve" any string here.
+ * Content for Archana Kedia's seven boxes. Keep copy short: each box has a fixed-size panel.
  */
 
 export type Tone = "o" | "w"; // o = orange box, w = off-white box
@@ -9,56 +7,64 @@ export type Tone = "o" | "w"; // o = orange box, w = off-white box
 /** Heading text: plain string, or { em } for the italic serif highlighted word(s). */
 export type HeadingPart = string | { em: string };
 
-/** Body content blocks rendered inside the box (original `b` HTML strings). */
+type LinkItem = { href: string; label: string };
+
 export type Block =
   | { type: "p"; text: string }
-  | { type: "list"; items: { title: string; text: string }[] } // <li><b>title</b> · text</li>
+  | { type: "list"; items: { title: string; text: string }[] }
   | { type: "chips"; items: string[] }
-  | { type: "link"; href: string; label: string };
+  | { type: "links"; items: LinkItem[] };
 
 export interface BoxData {
-  tone: Tone; // original `c`
-  label: [string, string]; // original `l`: door label lines
-  tag: string; // original `t`: tag on the right door
-  kicker: string; // original `k`
-  heading: HeadingPart[]; // original `h`
-  body: Block[]; // original `b`
+  tone: Tone;
+  label: [string, string]; // door label lines
+  tag: string; // tag on the right door
+  kicker: string;
+  heading: HeadingPart[];
+  body: Block[];
 }
 
-/** Original `S` array. Order matters (index = box number). */
+export const EMAIL = "archanakedia33@gmail.com";
+
+const ig = (handle: string, label: string): LinkItem => ({
+  href: `https://www.instagram.com/${handle}`,
+  label,
+});
+
+/** Order matters (index = box number). */
 export const BOXES: BoxData[] = [
   {
     tone: "o",
     label: ["PORT", "FOLIO"],
-    tag: "DEBBIE",
+    tag: "ARCHANA",
     kicker: "01 / HELLO",
-    heading: ["Hi, I’m ", { em: "Debbie." }],
+    heading: ["Hi, I’m ", { em: "Archana." }],
     body: [
       {
         type: "p",
-        text: "A vibe builder with a curious mind, building playful digital experiences. Every box in the pile holds a piece of my work.",
+        text: "A social media manager turning creative ideas into meaningful digital experiences through strategy, content and brand management.",
       },
     ],
   },
   {
     tone: "w",
-    label: ["THE", "WORK"],
+    label: ["THE", "BRANDS"],
     tag: "02",
-    kicker: "02 / SELECTED WORK",
-    heading: ["The ", { em: "work." }],
+    kicker: "02 / BRANDS I’VE WORKED WITH",
+    heading: ["The ", { em: "brands." }],
     body: [
       {
-        type: "list",
+        type: "links",
         items: [
-          { title: "Zenwood Keyboard", text: "A calm, tactile keyboard concept." },
-          {
-            title: "Retro Portfolio Machine",
-            text: "A portfolio you play like an arcade.",
-          },
-          {
-            title: "Portfolio Console",
-            text: "A pocket console for showing projects.",
-          },
+          ig("mittalgoldandsilver", "Mittal Gold & Silver"),
+          ig("vitarich.india", "Vitarich India"),
+          ig("ouro.jewels", "Ouro Jewels"),
+          ig("anandi.jewellers", "Anandi Jewellers"),
+          ig("nirmalagroup", "Nirmala Group"),
+          ig("grameva.ltd", "Grameva"),
+          ig("balaji.educare", "Balaji Educare"),
+          ig("actuatorseducational", "Actuators Educational"),
+          ig("aspiredigitalmedia", "Aspire Digital Media"),
         ],
       },
     ],
@@ -70,25 +76,38 @@ export const BOXES: BoxData[] = [
     kicker: "03 / ABOUT ME",
     heading: ["A little ", { em: "about" }, " me."],
     body: [
+      { type: "p", text: "I pair creativity with strategy to build brands online." },
       {
-        type: "p",
-        text: "I design with AI as a creative partner: Figma, Claude and a lot of heart. 50 apps built and trusted by 30 brands along the way.",
+        type: "chips",
+        items: [
+          "Social media management",
+          "Content strategy",
+          "Creative development",
+          "Analytics & reporting",
+          "Team coordination",
+          "Digital advertising",
+        ],
       },
     ],
   },
   {
     tone: "w",
-    label: ["PRO", "CESS"],
+    label: ["MY", "ROLES"],
     tag: "04",
-    kicker: "04 / PROCESS",
-    heading: ["How I ", { em: "build." }],
+    kicker: "04 / EXPERIENCE",
+    heading: ["Where I’ve ", { em: "worked." }],
     body: [
       {
         type: "list",
         items: [
-          { title: "01 Talk", text: "We chat about the idea." },
-          { title: "02 Sketch", text: "Quick drafts to react to." },
-          { title: "03 Build & launch", text: "Ship it, then polish." },
+          {
+            title: "Aspire Digital Media, Feb–Jun 2026",
+            text: "Digital Marketing Intern. 7–8 client brands: content calendars, creatives, shoots and reporting.",
+          },
+          {
+            title: "Actuators Educational Institute, May 2024–Jan 2025",
+            text: "Social Media Intern & Manager. Content planning and lead-generation ads.",
+          },
         ],
       },
     ],
@@ -102,24 +121,27 @@ export const BOXES: BoxData[] = [
     body: [
       {
         type: "chips",
-        items: ["Figma", "Claude", "React", "CSS", "Motion", "Prototyping"],
+        items: ["Canva", "Meta Ads Manager", "Google Ads", "Google Analytics", "SEMrush", "Buffer", "Hootsuite", "Mailchimp"],
+      },
+      {
+        type: "p",
+        text: "Certified by IIDE, Google, HubSpot and FCB Kinnect.",
       },
     ],
   },
   {
     tone: "o",
-    label: ["WHAT", "I DO"],
+    label: ["PRO", "JECTS"],
     tag: "06",
-    kicker: "06 / WHAT I DO",
-    heading: ["What I ", { em: "do." }],
+    kicker: "06 / ACADEMIC PROJECTS",
+    heading: ["Selected ", { em: "projects." }],
     body: [
       {
-        type: "chips",
+        type: "list",
         items: [
-          "Interaction design",
-          "Motion design",
-          "Prototyping",
-          "UI / UX design",
+          { title: "MAC Cosmetics", text: "Social strategy and Meta campaign planning." },
+          { title: "SUGAR Cosmetics", text: "SEO, keyword research and Google Ads strategy." },
+          { title: "House of Chikankari", text: "Capstone: content, Meta Ads and Mailchimp drip emails." },
         ],
       },
     ],
@@ -129,23 +151,25 @@ export const BOXES: BoxData[] = [
     label: ["SAY", "HELLO"],
     tag: "07",
     kicker: "07 / SAY HELLO",
-    heading: ["Got an ", { em: "idea?" }],
+    heading: ["Let’s ", { em: "talk." }],
     body: [
-      { type: "p", text: "Tell me what you’re dreaming up. I reply fast." },
       {
-        type: "link",
-        href: "mailto:hello@debbie.example",
-        label: "hello@debbie.example ↗",
+        type: "p",
+        text: "Open to full-time roles, freelance projects and collaborations. Kolkata, open to relocation.",
+      },
+      {
+        type: "links",
+        items: [
+          { href: `mailto:${EMAIL}`, label: EMAIL },
+          { href: "tel:+918910885581", label: "+91 89108 85581" },
+          ig("socializzen", "@socializzen"),
+        ],
       },
     ],
   },
 ];
 
-/**
- * Original `P` array: pile layout per box.
- * [xFraction, yFraction, rotateX(deg), rotateY(deg), rotateZ(deg)]
- * x and y are fractions of the stage width and height.
- */
+/** Pile layout per box: [xFraction, yFraction, rotateX, rotateY, rotateZ]. */
 export type PileEntry = readonly [number, number, number, number, number];
 
 export const PILE: readonly PileEntry[] = [
@@ -158,19 +182,12 @@ export const PILE: readonly PileEntry[] = [
   [0.73, 0.68, -14, -26, 16],
 ];
 
-/** Original `bl`: the five blob colours printed on every box's top face. */
-export const BLOB_COLORS: readonly string[] = [
-  "#ff8fc4",
-  "#8fd3ff",
-  "#ffd23f",
-  "#9be8c0",
-  "#c9a9ff",
-];
+/** The five blob colours printed on every box's top face. */
+export const BLOB_COLORS: readonly string[] = ["#ff8fc4", "#8fd3ff", "#ffd23f", "#9be8c0", "#c9a9ff"];
 
-/** Original nav buttons (`data-go`): Work, About, Process, Contact. */
 export const NAV: readonly { label: string; go: number }[] = [
-  { label: "Work", go: 1 },
+  { label: "Brands", go: 1 },
   { label: "About", go: 2 },
-  { label: "Process", go: 3 },
+  { label: "Experience", go: 3 },
   { label: "Contact", go: 6 },
 ];

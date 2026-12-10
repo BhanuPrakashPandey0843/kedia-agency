@@ -1,4 +1,4 @@
-import { NAV } from "@/src/data/boxes";
+import { EMAIL, NAV } from "@/src/data/boxes";
 
 type NavigationProps = {
   onSelect: (index: number) => void;
@@ -8,8 +8,8 @@ type NavigationProps = {
 export default function Navigation({ onSelect }: NavigationProps) {
   return (
     <nav>
-      <a className="logo" href="#" aria-label="debbie">
-        debbie
+      <a className="logo" href="#" aria-label="Archana Kedia">
+        archana
       </a>
       <ul>
         {NAV.map((item) => (
@@ -24,7 +24,7 @@ export default function Navigation({ onSelect }: NavigationProps) {
           </li>
         ))}
       </ul>
-      <a className="lt" href="mailto:hello@debbie.example">
+      <a className="lt" href={`mailto:${EMAIL}`}>
         Let’s Talk ↗
       </a>
     </nav>

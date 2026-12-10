@@ -18,7 +18,7 @@ export default function BoxDoors({ box }: BoxDoorsProps) {
             <br />
             {box.label[1]}
           </span>
-          <small>A box of bold ideas &amp; some serious fun</small>
+          <small>Strategy, content &amp; brand management</small>
         </div>
         <div className="db" />
       </div>

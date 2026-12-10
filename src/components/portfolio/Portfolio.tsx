@@ -35,7 +35,7 @@ export default function Portfolio() {
     <main className="stage" id="stage" ref={stageRef}>
       <Navigation onSelect={select} />
       <div className="meta">
-        DEBBIE’S BOXES · <b>7 BOXES OF BOLD IDEAS</b> · 2026
+        ARCHANA KEDIA · <b>SOCIAL MEDIA MANAGER</b> · 2026
       </div>
       <div className="word" aria-hidden="true">
         PORTFOLIO
