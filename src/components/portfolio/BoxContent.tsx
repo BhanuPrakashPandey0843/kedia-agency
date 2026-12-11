@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Image from "next/image";
 import type { Block, BoxData, HeadingPart } from "@/src/data/boxes";
 
 function renderHeading(parts: HeadingPart[]) {
@@ -14,6 +15,23 @@ function renderHeading(parts: HeadingPart[]) {
 function renderBlock(block: Block, i: number) {
   switch (block.type) {
     case "p":
+      if (block.photo) {
+        return (
+          <div className="intro" key={i}>
+            <p>{block.text}</p>
+            <figure className="portrait">
+              <Image
+                src={block.photo.src}
+                alt={block.photo.alt}
+                width={block.photo.width}
+                height={block.photo.height}
+                sizes="320px"
+                priority
+              />
+            </figure>
+          </div>
+        );
+      }
       return <p key={i}>{block.text}</p>;
     case "list":
       return (

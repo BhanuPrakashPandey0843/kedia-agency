@@ -1,0 +1,66 @@
+/*
+ * ENHANCEMENTS (Phase 5). This file loads after globals.css, which stays a verbatim port of the original.
+ *
+ * The rules here add motion and feedback to interactions, plus responsive fixes for devices with a safe
+ * area (notches and rounded corners). At rest, and in every settled state, the page looks the same as the
+ * original: no colour, typeface, size, or layout changes. Colours come from the original's own tokens
+ * (--or, --ink) and the original's focus colour (#b8440f).
+ *
+ * This file can be removed without touching the rest of the site.
+ */
+
+/* ---------- selection, taps, and touch ---------- */
+::selection{background:var(--or);color:#fff}
+nav button,nav a.lt,.hit,.ct a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+/* ---------- navigation ---------- */
+/* Keep the nav and the meta line clear of the status bar and notch. This is 0px on desktop, so nothing moves there. */
+nav{top:env(safe-area-inset-top,0px)}
+.meta{top:calc(84px + env(safe-area-inset-top,0px))}
+nav button,nav a.lt{position:relative;transition:color .2s ease,transform .15s var(--e)}
+/* A larger, invisible tap target. It does not change the layout. */
+nav button::before,nav a.lt::before{content:"";position:absolute;inset:-14px -10px}
+/* An underline that draws in on hover and on keyboard focus. */
+nav button::after,nav a.lt::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:var(--or);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--e)}
+nav button:hover::after,nav a.lt:hover::after,nav button:focus-visible::after,nav a.lt:focus-visible::after{transform:scaleX(1)}
+nav button:active,nav a.lt:active{transform:translateY(1px)}
+.logo{transition:transform .5s var(--e)}
+.logo:hover{transform:rotate(-4deg) scale(1.04)}
+
+/* ---------- pill ---------- */
+.pill .arrow{display:inline-block;animation:bob 1.8s var(--e) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+/* ---------- boxes: hover lean, press, keyboard focus, and the open-box nudge ---------- */
+/* Hover: lift, and lean toward the pointer (--tx and --ty are set by pointer-tilt.ts). Fine pointers only. */
+@media (hover:hover) and (pointer:fine){
+  .pos:not(.held):hover .lift{transform:translateY(-10px) rotateX(calc(var(--ty,0) * 8deg)) rotateY(calc(var(--tx,0) * -8deg))}
+}
+/* Press: the box dips slightly while the pointer or a tap is held down. */
+.pos:not(.held):has(.hit:active) .lift{transform:translateY(-4px) scale(.97)}
+/* Keyboard focus: lift the box and show the focus ring, which is the hit area's own outline. */
+.pos:not(.held):has(.hit:focus-visible) .lift{transform:translateY(-10px)}
+.hit:focus-visible{opacity:1;outline:3px solid #b8440f;outline-offset:3px}
+/* A request for a box that is already open: a short bounce, added by the controller. */
+.lift.nudge{animation:nudge .55s var(--e)}
+@keyframes nudge{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-9px) rotate(-1.2deg)}60%{transform:translateY(-3px) rotate(.8deg)}100%{transform:translateY(0) rotate(0)}}
+
+/* ---------- box content: staggered reveal when a box opens ---------- */
+.ct>*{opacity:0;transform:translateY(10px);transition:opacity .4s var(--e),transform .55s var(--e)}
+.open .ct>*{opacity:1;transform:none}
+.open .ct>:nth-child(1){transition-delay:.42s}
+.open .ct>:nth-child(2){transition-delay:.49s}
+.open .ct>:nth-child(3){transition-delay:.56s}
+.open .ct>:nth-child(4){transition-delay:.63s}
+.open .ct>:nth-child(5){transition-delay:.7s}
+.open .ct>:nth-child(6){transition-delay:.77s}
+/* Chips and links respond to the pointer while their box is open. */
+.chips span{transition:transform .3s var(--e),background-color .25s ease,border-color .25s ease,color .25s ease}
+.chips span:hover{transform:translateY(-2px) rotate(-2deg);background:var(--or);border-color:var(--or);color:#fff}
+.ct a{transition:opacity .4s var(--e),transform .3s var(--e),background-color .25s ease}
+.ct a:hover{transform:translateY(-2px);background:var(--or)}
+
+/* ---------- reduced motion: stop the looping and bouncing motion (the global rule already shortens transitions) ---------- */
+@media (prefers-reduced-motion: reduce){
+  .pill .arrow,.lift.nudge{animation:none}
+}

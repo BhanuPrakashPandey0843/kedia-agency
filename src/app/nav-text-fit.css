@@ -1,0 +1,21 @@
+/*
+ * NAV TEXT FIT. Loads after box-text-fit.css. Changes only the sizes of the nav text on phone widths.
+ *
+ * On phones the original logo (30px in an 80px column) was wider than its column, so "debbie" ran into "Work",
+ * and "Let’s Talk ↗" wrapped onto two or three lines. These rules let the logo use the width its text needs,
+ * keep "Let’s Talk ↗" on one line, and tighten the nav slightly on the narrowest phones. Nothing changes at
+ * 701px and above.
+ *
+ * This file can be removed to restore the original nav sizes.
+ */
+@media (max-width:700px){
+  .logo{width:auto;font-size:26px}
+  nav a.lt{white-space:nowrap}
+}
+@media (max-width:440px){
+  nav{padding:0 10px}
+  nav ul{gap:9px}
+  nav button{font-size:12px}
+  nav a.lt{font-size:11px}
+  .logo{font-size:23px}
+}

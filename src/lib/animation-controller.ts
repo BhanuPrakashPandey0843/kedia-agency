@@ -25,11 +25,16 @@ import {
  *     the pick was in. The controller records the claw's current goal and re-applies it with the new
  *     dimensions on resize. Every goal uses the same numbers as the original's setClaw call for that step.
  *
+ * Additions that do not change any timing or queue behaviour:
+ *  - Clicking (or pressing Escape for) the box that is already open adds a short `nudge` class to its .lift,
+ *    as feedback. It never queues anything, exactly as the original ignored the request.
+ *  - Resize events are coalesced to at most one layout per animation frame. The final layout is identical.
+ *
  * `state.held` keeps the original meaning and timing. It still controls the click guard and the queue.
  *
  * Ownership rule: this controller is the only writer of
  *  - inline styles on .pos, .tilt, #claw and #prongs
- *  - the `open` and `held` classes on .pos, and the `open` class on #claw
+ *  - the `open` and `held` classes on .pos, the `open` class on #claw, and the `nudge` class on .lift
  *  - the `inert` property on .ct
  */
 
@@ -50,6 +55,7 @@ type ClawGoal =
 
 interface BoxEls {
   pos: HTMLElement;
+  lift: HTMLElement;
   tilt: HTMLElement;
   ct: HTMLElement;
   heading: HTMLElement;
@@ -76,6 +82,7 @@ export function createController(stage: HTMLElement): Controller {
     const ct = must(pos.querySelector<HTMLElement>(".ct"), `box ${i} .ct`);
     return {
       pos,
+      lift: must(pos.querySelector<HTMLElement>(".lift"), `box ${i} .lift`),
       tilt: must(pos.querySelector<HTMLElement>(".tilt"), `box ${i} .tilt`),
       ct,
       heading: must(ct.querySelector<HTMLElement>("h2"), `box ${i} h2`),
@@ -94,6 +101,7 @@ export function createController(stage: HTMLElement): Controller {
   let presentHeld: number | null = null; // F1: box whose geometry is currently the hold geometry
   let clawGoal: ClawGoal = { kind: "home" }; // F2: where the claw is headed right now
   let busy = false; // original `busy`
+  let resizeFrame = 0; // pending animation frame for a coalesced resize
   const queue: number[] = []; // original `q`
   const pendingWaits = new Set<() => void>();
 
@@ -256,10 +264,22 @@ export function createController(stage: HTMLElement): Controller {
     boxes[i].heading.focus({ preventScroll: true });
   }
 
+  /** Feedback for a request on the box that is already open: a short bounce on its .lift. */
+  function nudge(i: number): void {
+    const { lift } = boxes[i];
+    lift.classList.remove("nudge");
+    void lift.offsetWidth; // restart the CSS animation if it is already running
+    lift.classList.add("nudge");
+  }
+
   /** Original `go(i)` plus its queue loop. Requests are queued, never dropped or merged. */
   function go(i: number): void {
     if (!alive) return;
-    if (state.held === i || queue.includes(i)) return;
+    if (state.held === i) {
+      nudge(i); // already open: acknowledge the request, change nothing else
+      return;
+    }
+    if (queue.includes(i)) return;
     queue.push(i);
     if (busy) return;
     busy = true;
@@ -274,7 +294,13 @@ export function createController(stage: HTMLElement): Controller {
     busy = false;
   }
 
-  const onResize = (): void => layout(); // original: addEventListener('resize', layout)
+  const onResize = (): void => {
+    if (resizeFrame !== 0) return; // coalesce a burst of resize events into one layout per frame
+    resizeFrame = window.requestAnimationFrame(() => {
+      resizeFrame = 0;
+      layout();
+    });
+  };
   const onKeyDown = (e: KeyboardEvent): void => {
     if (e.key === "Escape") go(0); // original: addEventListener('keydown', ...Escape → go(0))
   };
@@ -295,6 +321,8 @@ export function createController(stage: HTMLElement): Controller {
       window.removeEventListener("resize", onResize);
       window.removeEventListener("keydown", onKeyDown);
       window.clearTimeout(startTimer);
+      if (resizeFrame !== 0) window.cancelAnimationFrame(resizeFrame);
+      resizeFrame = 0;
       for (const cancel of [...pendingWaits]) cancel();
       pendingWaits.clear();
       queue.length = 0;

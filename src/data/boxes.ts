@@ -9,8 +9,11 @@ export type HeadingPart = string | { em: string };
 
 type LinkItem = { href: string; label: string };
 
+/** Optional portrait shown beside a paragraph (used by the Hello box). */
+export type Photo = { src: string; alt: string; width: number; height: number };
+
 export type Block =
-  | { type: "p"; text: string }
+  | { type: "p"; text: string; photo?: Photo }
   | { type: "list"; items: { title: string; text: string }[] }
   | { type: "chips"; items: string[] }
   | { type: "links"; items: LinkItem[] };
@@ -43,6 +46,12 @@ export const BOXES: BoxData[] = [
       {
         type: "p",
         text: "A social media manager turning creative ideas into meaningful digital experiences through strategy, content and brand management.",
+        photo: {
+          src: "/images/DSC04077.JPG.jpeg",
+          alt: "Portrait of Archana Kedia",
+          width: 896,
+          height: 1344,
+        },
       },
     ],
   },

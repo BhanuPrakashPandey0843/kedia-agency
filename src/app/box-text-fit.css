@@ -1,0 +1,14 @@
+/*
+ * BOX TEXT FIT. This file loads after enhancements.css and changes only the padding of the open box's text panel.
+ *
+ * When a box is open it is held at a tilt (rotateX -7deg, rotateY -11deg). From that angle three things cover
+ * the content:
+ *  - the top face covers the top of the wall, so the kicker was cut at the top;
+ *  - the right-hand door, opened to 122deg, covers the right-hand fifth of the wall, so longer lines ran under it;
+ *  - the claw's left prong grips the top-left corner of the box, so it sat on the first letters of the heading.
+ * The original padding (5%) allowed all three. The values below keep every line clear of them.
+ *
+ * The padding is relative to the box's own size (--W and --H, which are set on each box and inherited here), so the
+ * fit holds at every screen size. Removing this file restores the original padding.
+ */
+.ct{padding:calc(var(--H) * .17) calc(var(--W) * .21) calc(var(--H) * .03) calc(var(--W) * .1)}

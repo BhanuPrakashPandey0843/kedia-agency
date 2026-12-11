@@ -1,0 +1,30 @@
+/*
+ * WORD INTRO. Loads after portrait.css.
+ *
+ * An opening animation for the big PORTFOLIO word, to catch the eye when the site loads:
+ *   1. The letters rise into place one after another, each tipping up from below like a lid opening.
+ *   2. Once they have landed, one wave of the site's orange (--or) runs through the letters, left to right,
+ *      with each letter lifting a little as the colour passes.
+ * When it finishes the word is back to its normal colour and position, so the settled page is unchanged.
+ * Only existing tokens are used: --ink, --or and --e. The animation runs once.
+ *
+ * Remove this file (and the letter <span>s in Portfolio.tsx, which are harmless without it) to turn it off.
+ */
+.word .l{display:inline-block;transform-origin:50% 100%;
+  animation:
+    word-rise .95s var(--e) calc(var(--i) * 70ms + .15s) backwards,
+    word-wave 1.1s var(--e) calc(var(--i) * 90ms + 1.5s)}
+
+@keyframes word-rise{
+  0%{opacity:0;transform:translateY(55%) rotateX(-75deg)}
+  60%{opacity:1}
+  100%{opacity:1;transform:none}
+}
+@keyframes word-wave{
+  0%,100%{color:rgba(27,24,19,.94);transform:none}
+  45%{color:var(--or);transform:translateY(-4%)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .word .l{animation:none}
+}
