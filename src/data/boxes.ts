@@ -14,7 +14,7 @@ export type Photo = { src: string; alt: string; width: number; height: number };
 
 export type Block =
   | { type: "p"; text: string; photo?: Photo }
-  | { type: "list"; items: { title: string; text: string }[] }
+  | { type: "list"; items: { title: string; text: string }[]; dense?: boolean }
   | { type: "chips"; items: string[] }
   | { type: "links"; items: LinkItem[] };
 
@@ -108,6 +108,7 @@ export const BOXES: BoxData[] = [
     body: [
       {
         type: "list",
+        dense: true,
         items: [
           {
             title: "Aspire Digital Media, Feb–Jun 2026",

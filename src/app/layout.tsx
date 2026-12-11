@@ -11,7 +11,7 @@ import "./word-intro.css";
  * same Google Fonts request. The original's claude:search tag is intentionally not carried over.
  */
 export const metadata: Metadata = {
-  title: "Debbie’s Boxes · Portfolio",
+  title: "Archana’s Boxes · Portfolio",
 };
 
 export const viewport: Viewport = {

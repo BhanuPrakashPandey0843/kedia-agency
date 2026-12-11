@@ -35,7 +35,7 @@ function renderBlock(block: Block, i: number) {
       return <p key={i}>{block.text}</p>;
     case "list":
       return (
-        <ul key={i}>
+        <ul key={i} className={block.dense ? "dense" : undefined}>
           {block.items.map((item) => (
             <li key={item.title}>
               <b>{item.title}</b> · {item.text}

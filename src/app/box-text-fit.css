@@ -12,3 +12,23 @@
  * fit holds at every screen size. Removing this file restores the original padding.
  */
 .ct{padding:calc(var(--H) * .17) calc(var(--W) * .21) calc(var(--H) * .03) calc(var(--W) * .1)}
+
+/*
+ * Long lists (box 04, Experience). Its two entries run to about four lines each at the normal size, which is
+ * taller than the panel, so the last line fell out of the bottom of the box. A "dense" list uses slightly smaller
+ * text, tighter line spacing and a smaller gap, all relative to the box size, so every line stays inside the panel
+ * at every screen size. Only lists marked `dense: true` in data/boxes.ts are affected.
+ */
+.ct ul.dense{gap:.3em}
+.ct ul.dense li{font-size:.8em;line-height:1.28}
+
+/*
+ * Auto-fit. The controller sets --fit on each box's .ct (1 = normal size) when the box opens, shrinking it only if the
+ * content is taller than the panel. These two rules are the same sizes as the original (W*.034 for the text, W*.075
+ * for the heading), multiplied by --fit, so a box that fits looks exactly as before. Everything else in the panel
+ * (kicker, paragraphs, lists, chips, links) is sized in em from the text size and follows automatically.
+ */
+.ct{font-size:calc(var(--W) * .034 * var(--fit, 1))}
+.ct h2{font-size:calc(var(--W) * .075 * var(--fit, 1))}
+/* While the controller measures the content it must not count the small slide-up offset of the reveal. */
+.ct.measuring>*{transform:none!important;transition:none!important}

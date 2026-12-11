@@ -35,7 +35,7 @@ import {
  * Ownership rule: this controller is the only writer of
  *  - inline styles on .pos, .tilt, #claw and #prongs
  *  - the `open` and `held` classes on .pos, the `open` class on #claw, and the `nudge` class on .lift
- *  - the `inert` property on .ct
+ *  - the `inert` property on .ct and the --fit custom property on .ct
  */
 
 export interface Controller {
@@ -179,6 +179,7 @@ export function createController(stage: HTMLElement): Controller {
     });
     if (presentHeld !== null) {
       hold(presentHeld, 0);
+      fitText(presentHeld); // the box size changed, so refit its text
     }
     applyClawGoal(clawGoal, 0);
   }
@@ -212,6 +213,32 @@ export function createController(stage: HTMLElement): Controller {
       };
       pendingWaits.add(cancel);
     });
+  }
+
+  /**
+   * Fit the open box's text to its panel. Content is a fixed-size panel, and some boxes have more text than
+   * fits at the normal size. This sets --fit (1 = normal size) on the box's .ct; the stylesheet multiplies the
+   * text and heading sizes by it. It only shrinks when the content is taller than the panel, and it shrinks
+   * just enough, so boxes that already fit are untouched. The .measuring class switches off the reveal
+   * offset while measuring, because a translated child would add to the measured height.
+   */
+  function fitText(i: number): void {
+    const { ct } = boxes[i];
+    const last = ct.lastElementChild as HTMLElement | null;
+    if (!last) return;
+    ct.classList.add("measuring");
+    let fit = 1;
+    ct.style.setProperty("--fit", "1");
+    // Measure where the last block of content actually ends (layout position, so box tilt and transforms do not
+    // matter), and keep it inside 94% of the panel so the last line never sits on the bottom edge.
+    const limit = ct.clientHeight * 0.94;
+    for (let n = 0; n < 12; n++) {
+      const need = last.offsetTop + last.offsetHeight;
+      if (need <= limit || fit <= 0.5) break;
+      fit = Math.max(0.5, fit * (limit / need) * 0.97);
+      ct.style.setProperty("--fit", fit.toFixed(3));
+    }
+    ct.classList.remove("measuring");
   }
 
   /** Original `run(i)`: one complete swap (release the held box if any, then pick box i). */
@@ -254,6 +281,7 @@ export function createController(stage: HTMLElement): Controller {
     await wait(950);
     if (!alive) return;
 
+    fitText(i); // size the text to the panel before the doors open
     boxes[i].pos.classList.add("open"); // open the doors
     state.held = i;
     await wait(750);
@@ -307,6 +335,10 @@ export function createController(stage: HTMLElement): Controller {
 
   reset();
   layout();
+  // Web fonts can arrive after the first open; refit the open box once they are ready.
+  void document.fonts?.ready.then(() => {
+    if (alive && presentHeld !== null) fitText(presentHeld);
+  });
   window.addEventListener("resize", onResize);
   window.addEventListener("keydown", onKeyDown);
   stage.dataset.ready = "1"; // reveals the box layer and claw (deviation D1)
